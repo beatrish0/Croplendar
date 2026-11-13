@@ -4,6 +4,12 @@ Console-based Java application (OOP 101, BSIT-2111 Group 3). No external librari
 
 ## Build and run
 
+```
+mkdir out
+javac -d out *.java
+java -cp out Croplendar
+```
+
 Data is saved as CSV files in a `data/` folder next to where you run the program. Delete that folder to reset to the sample data.
 
 ## Sample accounts (created on first run)
@@ -39,3 +45,4 @@ New farmers can register from the login screen.
 - Crop figures in the sample database are rough estimates for demonstration; the admin can edit them.
 - Calamities are simulated with preset percentage losses, not real weather data.
 - Admin menu has an extra option **[4] View All Farmers & Plots** (from the proposal).
+
