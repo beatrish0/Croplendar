@@ -1,18 +1,41 @@
-## Getting Started
+# Croplendar: A Crop Planting Calendar & Advisor
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Console-based Java application (OOP 101, BSIT-2111 Group 3). No external libraries; Java 11 or newer.
 
-## Folder Structure
+## Build and run
 
-The workspace contains two folders by default, where:
+Data is saved as CSV files in a `data/` folder next to where you run the program. Delete that folder to reset to the sample data.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Sample accounts (created on first run)
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+| Role   | Username | Password |
+|--------|----------|----------|
+| Admin  | admin    | admin123 |
+| Farmer | juan     | juan123  |
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+New farmers can register from the login screen.
 
-## Dependency Management
+## Quick demo
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+1. Login as `juan`, choose **[2] Crop Recommendation**, pick a plot, rank by Profit, start a planting.
+2. **[4] Calendar & Tasks** shows overdue / today / next 7 days; mark tasks done.
+3. Login as `admin`, **[2] Schedule Calamity**, then as `juan` use **[7] Advance Time** to see it hit.
+4. **[5] Record Harvest**, then **[6] Reports**.
+
+## OOP map
+
+| Concept | Where |
+|---|---|
+| Encapsulation | private fields + validating setters (`Plot`, `Crop`, `Harvest`, `User.checkPassword`), status only via `Plot.startPlanting/finishHarvest`, `Task.markDone` |
+| Inheritance | `User` -> `Admin`, `Farmer`; `Task` -> `WateringTask`, `FertilizingTask`, `PestInspectionTask`, `HarvestTask`; `Calamity` -> `Typhoon`, `Drought`, `HeavyRain`; `Report` -> `SeasonSummaryReport`, `ProfitPerCropReport`, `PlotHistoryReport` |
+| Polymorphism | `Calamity.applyEffect`, `Report.generate`, `Task.getDescription`; Strategy pattern via `RecommendationStrategy`; overloaded `Calendar.getTasks()` / `getTasks(status)` / `getTasks(plot)` |
+| Abstraction | abstract `User`, `Task`, `Calamity`, `Report`; interfaces `RecommendationStrategy`, `Saveable` |
+| Exceptions | `InvalidInputException`, `PlotConflictException`, `CropNotFoundException`, `PlotNotFoundException`, `DuplicateEntryException`, `AuthenticationException`, `DataFileException` |
+| Collections | `ArrayList` (plots, plantings, tasks, harvests), `HashMap` (users, crops, profit per crop), `Comparator` sorting, enums |
+| File handling | `DataManager` with `BufferedReader` / `BufferedWriter` in try-with-resources |
+
+## Notes
+
+- Crop figures in the sample database are rough estimates for demonstration; the admin can edit them.
+- Calamities are simulated with preset percentage losses, not real weather data.
+- Admin menu has an extra option **[4] View All Farmers & Plots** (from the proposal).
