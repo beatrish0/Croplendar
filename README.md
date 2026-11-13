@@ -2,13 +2,6 @@
 
 Console-based Java application (OOP 101, BSIT-2111 Group 3). No external libraries; Java 11 or newer.
 
-## Build and run
-
-```
-mkdir out
-javac -d out *.java
-java -cp out Croplendar
-```
 
 Data is saved as CSV files in a `data/` folder next to where you run the program. Delete that folder to reset to the sample data.
 
