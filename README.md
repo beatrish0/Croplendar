@@ -150,17 +150,16 @@ You can also click **Register as a farmer** on the login screen to create a new 
 
 ## Sample Screenshots
 
-> Add your own screenshots to a `screenshots/` folder and update the file names below.
-
 | Screen | Preview |
 |---|---|
 | Login | ![Login](screenshots/login.png) |
 | Farmer Dashboard | ![Dashboard](screenshots/dashboard.png) |
 | My Plots | ![My Plots](screenshots/my-plots.png) |
+| Add Plot | ![Add Plot](screenshots/add-plot.png) |
 | Crop Recommendation | ![Crop Recommendation](screenshots/recommendation.png) |
-| Calendar and Tasks | ![Calendar and Tasks](screenshots/calendar.png) |
-| Record Harvest | ![Record Harvest](screenshots/harvest.png) |
-| Reports and Profit Chart | ![Reports](screenshots/reports.png) |
+| Calendar and Tasks (task list) | ![Calendar and Tasks](screenshots/calendar-tasks.png) |
+| Calendar and Tasks (month grid) | ![Month grid](screenshots/calendar-grid.png) |
+| Reports (profit per crop) | ![Reports](screenshots/reports-profit.png) |
 | Admin Crop Manager | ![Crop Manager](screenshots/crop-manager.png) |
 
 ## Known Limitations
